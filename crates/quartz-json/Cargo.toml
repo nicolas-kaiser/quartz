@@ -1,0 +1,19 @@
+[package]
+name = "quartz-json"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "JSON bridge to Quartz: problem spec in, solution out"
+
+[dependencies]
+quartz-core = { path = "../quartz-core" }
+quartz-portfolio = { path = "../quartz-portfolio", default-features = false }
+quartz-solver = { path = "../quartz-solver" }
+clarabel = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[features]
+default = ["parallel"]
+# Batch and frontier solves on the rayon pool. Off for WebAssembly.
+parallel = ["quartz-portfolio/parallel"]

@@ -3,7 +3,9 @@ members = [
     "crates/quartz-core",
     "crates/quartz-solver",
     "crates/quartz-portfolio",
+    "crates/quartz-json",
     "crates/quartz-demo",
+    "crates/quartz-wasm",
     "crates/quartz-python",
 ]
 resolver = "2"
@@ -20,3 +22,13 @@ rayon = "1.10"
 osqp = "1.0"
 serde_json = "1"
 serde_yaml = { package = "yaml_serde", version = "0.10" }
+
+# quartz-wasm is downloaded by browsers: favour size, and abort on panic
+# (a panic traps the module either way).
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

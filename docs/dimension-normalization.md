@@ -106,7 +106,7 @@ sol = quartz.solve(universe, s, restrictions=r)
 sol.dimension_ranges                  # {"financial_risk": (best, worst), ...}
 ```
 
-The JSON bridge (`quartz-demo`) takes `"normalization": "raw"` in `strategy`
+The JSON bridge (`quartz-json`, used by `quartz-demo` and `quartz-wasm`) takes `"normalization": "raw"` in `strategy`
 and returns `dimension_ranges`; the Streamlit demo has a checkbox.
 
 `PortfolioSolution.dimension_ranges` lists the ranges that were used, one

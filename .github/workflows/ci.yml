@@ -17,6 +17,19 @@ jobs:
       # Serial fallback (no rayon) must also pass
       - run: cargo test -p quartz-portfolio --no-default-features
 
+  wasm:
+    name: WebAssembly module
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      # Must equal the wasm-bindgen version in Cargo.lock
+      - run: cargo install wasm-bindgen-cli --version 0.2.115 --locked
+      - run: cargo test -p quartz-wasm --target wasm32-unknown-unknown
+      - run: cargo build -p quartz-wasm --target wasm32-unknown-unknown --profile wasm-release
+
   python:
     name: python bindings (pytest)
     runs-on: ubuntu-latest
