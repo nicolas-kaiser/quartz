@@ -289,7 +289,9 @@ How dimension weights are made comparable across units (range normalisation, on 
 | **quartz-solver** | Solver backends: Clarabel (default) and OSQP (`osqp` feature, warm starts) |
 | **quartz-portfolio** | Everything else: constraints, compiler, `PortfolioModel`, frontier, batch, strategy files |
 | **quartz-python** | PyO3 bindings (`import quartz`), built with maturin |
+| **quartz-json** | JSON bridge as a library: problem spec in, solution out ([docs](docs/json-bridge.md)) |
 | **quartz-demo** | Standalone JSON stdin/stdout CLI for scripting without Rust or Python bindings |
+| **quartz-wasm** | WebAssembly build of the JSON bridge, for browsers ([docs](docs/wasm.md)) |
 
 ### Three-layer constraint model
 

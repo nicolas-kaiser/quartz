@@ -1,0 +1,17 @@
+[package]
+name = "quartz-wasm"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "WebAssembly build of the Quartz JSON bridge, for browsers and workers"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# No rayon: a browser module has one thread.
+quartz-json = { path = "../quartz-json", default-features = false }
+wasm-bindgen = "=0.2.115"
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"

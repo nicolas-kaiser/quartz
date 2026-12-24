@@ -104,7 +104,7 @@ The flag covers asset ids only. An unknown tag key stays an error.
 ## Rules at load time
 
 Strategy, tactic and restrictions files (YAML and JSON), and the JSON spec of
-the `quartz-demo` bridge, reject keys they do not know:
+the `quartz-json` bridge, reject keys they do not know:
 
 ```
 unknown field `exclusion`, expected one of `exclusions`, `max_single_weight`, …
